@@ -1,0 +1,46 @@
+* source PROJECT
+V_V1         +VCC 0 11V
+R_RS         N00787 +VCC  {rs} TC=0,0 
+R_R1         0 N00787 R_R1 442k TC=0,0 
+.model        R_R1 RES R=1 DEV=2% TC1=0 TC2=0
+R_R2         N00886 SENSOR R_R2 6.19k TC=0,0 
+.model        R_R2 RES R=1 DEV=2% TC1=0 TC2=0
+R_R3         N00886 SENSOR R_R3 19.6k TC=0,0 
+.model        R_R3 RES R=1 DEV=2% TC1=0 TC2=0
+R_R4         N00914 VREF1 R_R4 6.19k TC=0,0 
+.model        R_R4 RES R=1 DEV=2% TC1=0 TC2=0
+R_R5         CONVERTOR N00914 R_R5 19.6k TC=0,0 
+.model        R_R5 RES R=1 DEV=2% TC1=0 TC2=0
+R_R6         +VCC N01011 R_R6 19.6k TC=0,0 
+.model        R_R6 RES R=1 DEV=2% TC1=0 TC2=0
+R_R7         N01011 N01007 R_R7 27.4k TC=0,0 
+.model        R_R7 RES R=1 DEV=2% TC1=0 TC2=0
+R_R8         N01007 0 R_R8 1.05k TC=0,0 
+.model        R_R8 RES R=1 DEV=2% TC1=0 TC2=0
+R_R10         N00961 N09518 R_R10 348 TC=0,0 
+.model        R_R10 RES R=1 DEV=2% TC1=0 TC2=0
+R_R11         N00961 HYSTERESIS R_R11 20.5k TC=0,0 
+.model        R_R11 RES R=1 DEV=2% TC1=0 TC2=0
+R_R12         N01074 +VCC R_R12 11.5k TC=0,0 
+.model        R_R12 RES R=1 DEV=2% TC1=0 TC2=0
+R_R13         0 N01074 R_R13 18.7k TC=0,0 
+.model        R_R13 RES R=1 DEV=2% TC1=0 TC2=0
+X_D1         N10379 0 LED PARAMS: IS=3.9573e-19 RS=100  BV=5 IBV=10e-6         
+R_R14         N10379 HYSTERESIS R_R14 442 TC=0,0 
+.model        R_R14 RES R=1 DEV=2% TC1=0 TC2=0
+R_Rb         N02124 HYSTERESIS R_Rb 28.7k TC=0,0 
+.model        R_Rb RES R=1 DEV=2% TC1=0 TC2=0
+R_Relay         +VCC COLECTOR R_Relay 250 TC=0,0 
+.model        R_Relay RES R=1 DEV=10% TC1=0 TC2=0
+X_Q1         COLECTOR N02124 0 awbbc107 PARAMS:                                
++             
+X_U1         N00787 SENSOR +VCC -VCC SENSOR uA741
+X_U2         N01011 VREF1 +VCC -VCC VREF1 uA741
+X_U3         N00886 N00914 +VCC -VCC CONVERTOR uA741
+X_U4         N00961 CONVERTOR +VCC -VCC HYSTERESIS uA741
+X_U5         N01074 VREF2 +VCC -VCC VREF2 uA741
+V_V2         0 -VCC 11V
+R_R9         N09518 VREF2  5.62k TC=0,0 
+X_D2         0 N10379 awb1n4001 PARAMS:                
+X_D3         COLECTOR +VCC awb1n4001 PARAMS:                
+.PARAM  rs=450k
